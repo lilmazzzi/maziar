@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09050d"><meta name="description" content="MAZIAR HELL — The Infernal Arena">
+<title>MAZIAR HELL | The Infernal Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="load"><div class="load-sigil">✦</div><h2>MAZIAR HELL</h2><div class="load-line"><i></i></div><small>DESCEND INTO THE INFERNO</small></div>
+<canvas id="fx"></canvas><div id="cur"></div><div id="fl"></div>
+<div class="app-shell">
+<aside class="sidebar">
+ <a class="brand" href="#" onclick="go('home');return false"><span class="brand-mark">M</span><span><b>MAZIAR</b><small>HELL / ARENA</small></span></a>
+ <div class="side-label">قلمرو تاریکی</div>
+ <nav class="main-nav">
+  <a data-p="home" class="act" onclick="go('home')"><span class="nav-icon">⌂</span><span>داشبورد</span><i></i></a>
+  <a data-p="play" onclick="go('play');start()"><span class="nav-icon">⚔</span><span>میدان نبرد</span><i></i></a>
+  <a data-p="chars" onclick="go('chars')"><span class="nav-icon">♟</span><span>دانشنامه شخصیت‌ها</span><i></i></a>
+  <a data-p="top" onclick="go('top')"><span class="nav-icon">♛</span><span>تالار افتخار</span><i></i></a>
+  <a data-p="about" onclick="go('about')"><span class="nav-icon">✦</span><span>خالق قلمرو</span><i></i></a>
+ </nav>
+ <div class="sidebar-bottom"><div class="online-dot"></div><span>قلمرو فعال است</span><button id="snd" onclick="tgl(this)" title="روشن/خاموش کردن صدا">♫</button></div>
+</aside>
+<main class="main-area">
+ <header class="topbar"><div><div class="eyebrow">THE UNDERWORLD IS YOURS</div><div class="top-title">به قلمرو خودت خوش آمدی</div></div><div class="top-actions"><div class="user-chip"><span class="avatar-mini">♛</span><span id="userBadge">بازیکن</span><b class="status-dot"></b></div><a class="logout" id="logoutBtn" href="#" onclick="logoutLocal();return false">خروج <span>↗</span></a></div></header>
+ <section class="pg on" id="home">
+  <div class="hero-panel"><div class="hero-art"><div class="sigil-ring">✦</div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-embers">✧　·　✦　·　✧</div></div><div class="hero-copy"><div class="hero-kicker"><span></span> WELCOME TO THE UNDERWORLD</div><h1>قوانین اینجا<br><em>با تو نوشته می‌شوند.</em></h1><div class="hero-en">MAZIAR HELL <span>—</span> THE INFERNAL ARENA</div><p>۳۶ شخصیت. یک تخت پادشاهی. در میدان انتخاب، فقط یک نفر تا انتها باقی می‌ماند. قلمرو منتظر فرمان توست.</p><div class="hero-actions"><button class="btn btn-primary" onclick="go('play');start()"><span>⚔</span> ورود به میدان نبرد</button><button class="btn btn-ghost" onclick="go('chars')">کاوش شخصیت‌ها <span>←</span></button></div></div><div class="hero-index">01 <span>/</span> 05</div></div>
+  <div class="section-head"><div><div class="eyebrow">YOUR INFERNAL RECORD</div><h2>گزارش قلمرو</h2></div><span class="section-tag">LIVE PROFILE <i></i></span></div>
+  <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>شخصیت‌های قلمرو</span><b>♟</b></div><strong id="s1">۳۶</strong><small>در دسترس برای رقابت</small><div class="stat-track"><i style="width:100%"></i></div></article><article class="stat-card red"><div class="stat-top"><span>انتخاب‌های ثبت‌شده</span><b>⚔</b></div><strong id="s2">۰</strong><small>پیروزی در دوئل‌ها</small><div class="stat-track"><i style="width:38%"></i></div></article><article class="stat-card gold"><div class="stat-top"><span>قهرمانی نهایی</span><b>♛</b></div><strong id="s3">۰</strong><small>تاج‌هایی که به دست آوردی</small><div class="stat-track"><i style="width:12%"></i></div></article></div>
+  <div class="lower-grid"><article class="feature-card"><div class="feature-kicker">CHOOSE YOUR DESTINY</div><h3>نبرد بعدی، داستان توست.</h3><p>شخصیت‌ها را یکی‌یکی کنار بزن و قهرمان نهایی قلمرو را انتخاب کن.</p><button class="text-link" onclick="go('play');start()">شروع یک نبرد جدید <span>←</span></button></article><article class="quote-card"><span class="quote-mark">“</span><p>در جهنم، تاج را به تو نمی‌دهند؛ باید برایش بجنگی.</p><small>— THE LAW OF MAZIAR HELL</small></article></div>
+  <div class="ticker"><span>✦</span><div class="mq"><span id="mq"></span></div><span>✦</span></div>
+ </section>
+ <section class="pg" id="play"><div class="page-heading"><div><div class="eyebrow">THE INFERNAL ARENA / 02</div><h1>میدان <em>نبرد</em></h1><p>یکی را انتخاب کن؛ دیگری از قلمرو حذف می‌شود.</p></div><div class="arena-stamp">⚔ <small>DUEL<br>MODE</small></div></div><div class="arena-frame"><div class="arena-topline"><span>INFERNAL SELECTION PROTOCOL</span><span class="live-label"><i></i> LIVE MATCH</span></div><div class="q" id="pq">آماده‌ای؟ انتخاب با توست.</div><div id="app"></div><div class="arena-bottom"><span>NO MERCY · NO SECOND CHANCE</span><button class="btn btn-ghost btn-small" onclick="start()">↻ شروع دوباره</button></div></div></section>
+ <section class="pg" id="chars"><div class="page-heading"><div><div class="eyebrow">THE HELL FILES / 03</div><h1>دانشنامه <em>شخصیت‌ها</em></h1><p>پرونده تمام ساکنان قلمرو را بررسی کن.</p></div><div class="arena-stamp">♟ <small>CHARACTER<br>ARCHIVE</small></div></div><div class="archive-tools"><input id="sr" placeholder="جستجو در پرونده‌ها؛ فارسی یا انگلیسی..." oninput="drawChars()"><div class="search-glyph">⌕</div></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+ <section class="pg" id="top"><div class="page-heading"><div><div class="eyebrow">HALL OF ETERNAL GLORY / 04</div><h1>تالار <em>افتخار</em></h1><p>قهرمانانی که نامشان در تاریخ قلمرو ثبت شده است.</p></div><div class="arena-stamp">♛ <small>HALL OF<br>FAME</small></div></div><div class="ranking-panel"><div class="ranking-head"><span>رتبه و شخصیت</span><span>تعداد پیروزی</span></div><div id="tl"></div></div></section>
+ <section class="pg" id="about"><div class="page-heading"><div><div class="eyebrow">THE ARCHITECT / 05</div><h1>خالق <em>قلمرو</em></h1><p>هر دنیای تاریکی، یک معمار دارد.</p></div><div class="arena-stamp">✦ <small>FOUNDER<br>PROFILE</small></div></div><div class="founder-card"><div class="founder-seal">M</div><div class="hero-kicker">CREATED IN THE SHADOWS</div><h2>مازیار</h2><div class="hero-en">FOUNDER · DESIGNER · DEVELOPER</div><p>این قلمرو با ایده، طراحی و کدنویسی مازیار ساخته شده است؛ جایی برای رقابت، انتخاب و ساختن افسانه‌های تازه.</p><button class="btn btn-ghost" onclick="guide()">راهنمای فایل تصاویر <span>↗</span></button></div></section>
+ <footer><span>✦ MAZIAR HELL</span><span>ساخته‌شده توسط مازیار · © 2026</span><span>THE INFERNAL ARENA</span></footer>
+ </main></div>
+<div id="m" onclick="if(event.target==this)this.classList.remove('on')"><div id="mc"></div></div>
+<script>(function(){try{const session=localStorage.getItem('maziar_hell_local_session');const users=JSON.parse(localStorage.getItem('maziar_hell_local_users')||'{}');if(!session||!users[session.toLowerCase()]){window.location.replace('login.html');return;}window.__MAZIAR_ACTIVE_USER__=users[session.toLowerCase()].username;}catch(e){window.location.replace('login.html');}})();</script>
+<script src="js/app.js"></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"38ba66ece33c477bb739def49c31f7e0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
